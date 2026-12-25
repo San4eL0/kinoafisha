@@ -83,7 +83,7 @@
                 <tr>
                     <td>
                         <a href="<?= e(url('/films/show/' . (int)$session['film_id'])) ?>">
-                            <strong><?= e($session['title']) ?>
+                            <strong><?= e($session['title']) ?></strong>
                         </a>
                         <div class="muted small"><?= e($session['genre']) ?> · <?= (int)$session['duration_min'] ?> мин</div>
                     </td>
