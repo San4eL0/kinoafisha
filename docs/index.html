@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Киноафиша — вариант 9: фильмы, сеансы, возрастной ценз, фильтр по дате. Демо-стенд на GitHub Pages.">
+    <title>Киноафиша — демо GitHub Pages</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- Экран входа -->
+    <section id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="brand">
+                <span class="brand-icon">🎬</span>
+                <span>Киноафиша</span>
+            </div>
+            <p class="muted">Вариант 9 · фильмы и сеансы · возрастной ценз · фильтр по дате</p>
+
+            <form id="login-form" class="login-form" novalidate>
+                <label for="login-input">Логин</label>
+                <input id="login-input" name="login" type="text" value="admin" autocomplete="username" required>
+
+                <label for="password-input">Пароль</label>
+                <input id="password-input" name="password" type="password" value="admin123" autocomplete="current-password" required>
+
+                <div id="login-error" class="login-error" role="alert" hidden></div>
+
+                <button class="btn btn-primary btn-block" type="submit">Войти как администратор</button>
+            </form>
+
+            <div class="login-divider"><span>или</span></div>
+
+            <button id="guest-login" class="btn btn-outline btn-block" type="button">Войти как гость (только просмотр)</button>
+
+            <div class="demo-hint">
+                <b>Удобный демо-вход:</b> логин <code>admin</code>, пароль <code>admin123</code> уже подставлены —
+                достаточно нажать «Войти как администратор».<br>
+                Гостю доступен просмотр, избранное и расчёт возраста; редактирование — только администратору.<br>
+                <span class="muted">Данные хранятся в localStorage вашего браузера.</span>
+            </div>
+        </div>
+        <div class="login-footer">
+            Учебный проект МДК.03.02 · <a href="https://github.com/San4eL0/kinoafisha" target="_blank" rel="noopener">исходный код на GitHub</a>
+        </div>
+    </section>
+
+    <!-- Основное приложение -->
+    <div id="app-screen" class="app-screen" hidden>
+        <header class="topbar">
+            <a class="logo" href="#/home">🎬 <span>Киноафиша</span></a>
+            <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+                <a href="#/home" data-route="home">Главная</a>
+                <a href="#/sessions" data-route="sessions">Сеансы</a>
+                <a href="#/films" data-route="films">Фильмы</a>
+                <a href="#/stats" data-route="stats">Статистика</a>
+                <a href="#/api" data-route="api">API</a>
+                <a href="#/logs" data-route="logs">Журнал</a>
+                <a href="#/about" data-route="about">О проекте</a>
+            </nav>
+            <div class="topbar-status">
+                <span id="age-badge" class="pill" hidden></span>
+                <span id="fav-badge" class="pill">★ 0</span>
+                <span id="user-badge" class="pill pill-admin">Администратор</span>
+                <button id="logout-btn" class="btn btn-sm btn-outline" type="button">Выйти</button>
+            </div>
+        </header>
+
+        <main class="container" id="view-root"></main>
+
+        <footer class="footer">
+            &copy; <span id="year"></span> Киноафиша · демо-версия для GitHub Pages ·
+            <a href="https://github.com/San4eL0/kinoafisha" target="_blank" rel="noopener">репозиторий</a>
+        </footer>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <script src="assets/app.js"></script>
+</body>
+</html>
