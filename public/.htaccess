@@ -4,6 +4,9 @@ RewriteBase /
 # Запрет прямого доступа к служебным каталогам (если проект развёрнут в корне домена)
 RewriteRule ^(app|config|logs|sql|views|uploads)/ - [F,L]
 
+# Передача заголовка Authorization в PHP (нужно для REST API на CGI/FastCGI)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
 # Все несуществующие файлы/каталоги направляем во front controller
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

@@ -78,6 +78,10 @@ $router->add('GET', '/admin/login', 'Auth', 'loginForm');
 $router->add('POST', '/admin/login', 'Auth', 'login');
 $router->add('POST', '/admin/logout', 'Auth', 'logout');
 
+/* --------------------------------- REST API ------------------------------- */
+$router->add('GET', '/api/(.+)', 'Api', 'handle');
+$router->add('POST', '/api/(.+)', 'Api', 'handle');
+
 /* ------------- Демонстрация работы обработчика ошибок (задание 6.4) -------- */
 $router->add('GET', '/debug/error', 'Home', 'debugError');
 

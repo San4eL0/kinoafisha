@@ -19,6 +19,8 @@
   - скрытие недоступных по возрасту сеансов с подсчётом скрытых.
 - Состояние пользователя: сессии и cookies (дата рождения, избранные фильмы,
   недавно просмотренные, простая авторизация администратора).
+- REST API в формате JSON с проверкой токена `Authorization: Bearer <token>`
+  и ограничением метода запроса.
 - Пользовательские функции высшего порядка `filterCollection()` и
   `mapCollection()` для обработки массивов из БД callback-функциями.
 - Защита: PDO prepared statements, экранирование вывода, CSRF-токены,
@@ -32,12 +34,12 @@
 ```
 EKZAMENvar9/
 ├── app/
-│   ├── controllers/      HomeController, FilmController, SessionController, AuthController
+│   ├── controllers/      HomeController, FilmController, SessionController, AuthController, ApiController
 │   ├── core/             Router, Database, Model, Controller, View, ErrorHandler
 │   ├── helpers/          functions.php (валидация, ценз, HOF, CSRF, flash)
 │   └── models/           Film, Session
 ├── config/
-│   ├── app.php           настройки приложения, админ
+│   ├── app.php           настройки приложения, админ, токен API
 │   ├── db.php            данные подключения к БД (исключён из Git)
 │   └── db.example.php    пример конфигурации БД
 ├── logs/                 logs/error.log (исключён из Git)
@@ -93,6 +95,7 @@ php -S 127.0.0.1:8000 -t public public/router.php
 
 - Администратор: логин `admin`, пароль `admin123` (константы в `config/app.php`,
   на реальном проекте смените пароль).
+- API-токен: `kinoafisha-api-token-2026` (константа `API_TOKEN` в `config/app.php`).
 
 ## Маршруты
 
@@ -117,6 +120,12 @@ php -S 127.0.0.1:8000 -t public public/router.php
 | POST | `/age/reset` | Сбросить возраст |
 | GET/POST | `/admin/login` | Вход администратора |
 | POST | `/admin/logout` | Выход администратора |
+| GET | `/api/films` | REST API: список фильмов (JSON, нужен токен) |
+| GET | `/api/films/{id}` | REST API: фильм по ID |
+| GET | `/api/films/{id}/sessions` | REST API: сеансы фильма |
+| GET | `/api/sessions?date=YYYY-MM-DD&genre=...&sort=...&age=16` | REST API: сеансы с фильтрами и цензом |
+| GET | `/api/sessions/{id}` | REST API: сеанс по ID |
+| GET | `/api/stats` | REST API: сводка `JOIN + GROUP BY + HAVING` |
 | GET | `/debug/error` | Намеренная ошибка для демонстрации обработчика (задание 6.4) |
 
 ## Реализация по пунктам задания
@@ -156,7 +165,42 @@ php -S 127.0.0.1:8000 -t public public/router.php
   (`$_SESSION['recently_viewed']`), авторизация админа, CSRF-токен.
 - Cookies: дата рождения `visitor_birth_date`.
 
-### 4. Фронтенд и шаблонизация
+### 4. REST API и JSON
+
+- Реализован в ветке `feature/api` (`app/controllers/ApiController.php`),
+  маршруты `/api/...` подключены в `public/index.php`.
+- Проверка доступа: заголовок `Authorization: Bearer <token>` (сравнение через
+  `hash_equals()`); без токена или с неверным токеном возвращается `401`.
+- Ограничение метода: API работает только с `GET`; `POST` возвращает `405` JSON.
+- Неизвестный эндпоинт — `404` JSON; исключения внутри API не выводят HTML,
+  а логируются и возвращают `500` JSON.
+- Для передачи заголовка `Authorization` на CGI/FastCGI в `public/.htaccess`
+  добавлена строка `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1`.
+
+Примеры запросов:
+
+```bash
+TOKEN="kinoafisha-api-token-2026"
+
+# Список фильмов
+curl -H "Authorization: Bearer $TOKEN" https://domain/api/films
+
+# Фильм по ID и его сеансы
+curl -H "Authorization: Bearer $TOKEN" https://domain/api/films/1
+curl -H "Authorization: Bearer $TOKEN" https://domain/api/films/1/sessions
+
+# Сеансы на дату с фильтром по возрасту зрителя (16 лет)
+curl -H "Authorization: Bearer $TOKEN" \
+  "https://domain/api/sessions?date=2026-12-26&age=16&sort=price_asc"
+
+# Сводка по фильмам (сложный SQL-запрос)
+curl -H "Authorization: Bearer $TOKEN" https://domain/api/stats
+```
+
+Ответ имеет вид `{"success": true, "count": N, "data": [...]}`;
+при ошибке — `{"success": false, "error": "...", "message": "..."}`.
+
+### 5. Фронтенд и шаблонизация
 
 - Шаблоны: `views/layouts/main.php`, partials (`header`, `flash`, `age_form`, `footer`),
   страницы `home/index`, `films/list`, `films/form`, `films/show`,
@@ -166,7 +210,7 @@ php -S 127.0.0.1:8000 -t public public/router.php
 - Стили: `public/assets/css/style.css`; небольшой JS — `public/assets/js/app.js`
   (подтверждение удаления, скрытие уведомлений).
 
-### 5. Обработка ошибок и безопасность
+### 6. Обработка ошибок и безопасность
 
 - `ErrorHandler` перехватывает ошибки, исключения и fatal-ошибки, пишет время,
   сообщение и stack trace в `logs/error.log`, не показывая трассировку пользователю.
