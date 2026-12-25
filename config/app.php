@@ -18,3 +18,7 @@ date_default_timezone_set(APP_TIMEZONE);
 // На реальном хостинге обязательно смените пароль.
 define('ADMIN_LOGIN', 'admin');
 define('ADMIN_PASSWORD', 'admin123');
+
+// Токен доступа к REST API.
+// Передаётся в заголовке: Authorization: Bearer <token>
+define('API_TOKEN', 'kinoafisha-api-token-2026');
