@@ -1,0 +1,61 @@
+{
+  "success": true,
+  "count": 5,
+  "data": [
+    {
+      "id": 4,
+      "title": "Последний рубеж",
+      "genre": "Боевик",
+      "age_rating": 18,
+      "sessions_count": 3,
+      "avg_price": 576.67,
+      "total_price_sum": 1730.0,
+      "first_session": "2026-12-25 21:30:00",
+      "last_session": "2026-12-29 20:30:00"
+    },
+    {
+      "id": 5,
+      "title": "Письма из прошлого",
+      "genre": "Драма",
+      "age_rating": 16,
+      "sessions_count": 3,
+      "avg_price": 476.67,
+      "total_price_sum": 1430.0,
+      "first_session": "2026-12-25 18:00:00",
+      "last_session": "2026-12-28 19:30:00"
+    },
+    {
+      "id": 2,
+      "title": "Космический рейс",
+      "genre": "Фантастика",
+      "age_rating": 6,
+      "sessions_count": 3,
+      "avg_price": 446.67,
+      "total_price_sum": 1340.0,
+      "first_session": "2026-12-25 12:00:00",
+      "last_session": "2026-12-27 21:00:00"
+    },
+    {
+      "id": 1,
+      "title": "Тайна старого маяка",
+      "genre": "Детектив",
+      "age_rating": 12,
+      "sessions_count": 3,
+      "avg_price": 376.67,
+      "total_price_sum": 1130.0,
+      "first_session": "2026-12-25 10:00:00",
+      "last_session": "2026-12-27 18:30:00"
+    },
+    {
+      "id": 6,
+      "title": "Смешные каникулы",
+      "genre": "Комедия",
+      "age_rating": 12,
+      "sessions_count": 3,
+      "avg_price": 310.0,
+      "total_price_sum": 930.0,
+      "first_session": "2026-12-26 17:00:00",
+      "last_session": "2026-12-28 12:00:00"
+    }
+  ]
+}
