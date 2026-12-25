@@ -1,0 +1,544 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #2c3e50;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #2471a3;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.muted {
+    color: #7f8c8d;
+}
+
+.small {
+    font-size: 0.85rem;
+}
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+    background: #1f2d3d;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #d6e4f0;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+    color: #fff;
+    border-bottom-color: #5dade2;
+    text-decoration: none;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: #2e4053;
+    border: 1px solid #46627f;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.82rem;
+    color: #eaf2f8;
+    white-space: nowrap;
+}
+
+.pill-admin {
+    background: #7d3c98;
+    border-color: #a569bd;
+}
+
+/* ---------- Основной контейнер ---------- */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    flex: 1;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.page-head h1 {
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+}
+
+.head-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+h2 {
+    margin: 24px 0 10px;
+    font-size: 1.25rem;
+}
+
+.description {
+    margin: 12px 0 18px;
+    padding: 12px 14px;
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    border-radius: 4px;
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #3498db;
+    color: #fff;
+    border: 1px solid #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+    background: #2980b9;
+    border-color: #2980b9;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+}
+
+.btn-success {
+    background: #27ae60;
+    border-color: #27ae60;
+}
+
+.btn-success:hover {
+    background: #1e8449;
+    border-color: #1e8449;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2c3e50;
+    border-color: #bdc3c7;
+}
+
+.btn-outline:hover {
+    background: #ecf0f1;
+    border-color: #95a5a6;
+    color: #2c3e50;
+}
+
+.site-header .btn-outline {
+    color: #fff;
+    border-color: #6b7c8f;
+}
+
+.site-header .btn-outline:hover {
+    background: #34495e;
+    color: #fff;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #2471a3;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.btn-link:hover {
+    background: none;
+    color: #154360;
+}
+
+/* ---------- Формы ---------- */
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.92rem;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 5px;
+    font: inherit;
+    background: #fff;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+.form-card {
+    max-width: 680px;
+    padding: 20px;
+    border: 1px solid #e5e8eb;
+    border-radius: 8px;
+    background: #fcfdfe;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.field-error {
+    margin-top: 4px;
+    color: #b03a2e;
+    font-size: 0.85rem;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* ---------- Фильтры и панель возраста ---------- */
+
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px;
+    margin: 16px 0;
+    background: #f8f9fa;
+    border: 1px solid #e5e8eb;
+    border-radius: 8px;
+}
+
+.filter-form .field {
+    margin-bottom: 0;
+    min-width: 170px;
+    flex: 1;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.age-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: #eef6fc;
+    border: 1px solid #c9e2f5;
+    border-radius: 8px;
+}
+
+.age-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.age-form label {
+    margin: 0;
+}
+
+.age-form input[type="date"] {
+    width: auto;
+}
+
+.age-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.notice {
+    padding: 10px 14px;
+    margin: 12px 0;
+    background: #fff8e1;
+    border: 1px solid #f5d76e;
+    border-radius: 6px;
+    color: #7d6608;
+}
+
+/* ---------- Таблицы ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+table th,
+table td {
+    padding: 10px 12px;
+    border: 1px solid #e1e6ea;
+    text-align: left;
+    vertical-align: top;
+}
+
+table th {
+    background: #34495e;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f9fbfc;
+}
+
+table tbody tr:hover {
+    background: #f0f7fc;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions > * {
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+/* ---------- Бейджи ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-age {
+    background: #e8f4fd;
+    color: #1a5276;
+    border: 1px solid #aed6f1;
+}
+
+.badge-error {
+    background: #fdedec;
+    color: #922b21;
+    border: 1px solid #f5b7b1;
+}
+
+/* ---------- Уведомления ---------- */
+
+.alert {
+    padding: 12px 14px;
+    margin: 0 0 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: #eafaf1;
+    border-color: #a9dfbf;
+    color: #196f3d;
+}
+
+.alert-error {
+    background: #fdedec;
+    border-color: #f5b7b1;
+    color: #922b21;
+}
+
+/* ---------- Карточки ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid #e1e6ea;
+    border-radius: 8px;
+    background: #fcfdfe;
+    color: inherit;
+}
+
+.card:hover {
+    border-color: #3498db;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.15);
+    text-decoration: none;
+}
+
+/* ---------- Авторизация и ошибки ---------- */
+
+.auth-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h1 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.auth-card .muted {
+    margin-bottom: 16px;
+}
+
+.error-page {
+    padding: 40px 10px;
+    text-align: center;
+}
+
+.error-page h1 {
+    margin-bottom: 10px;
+}
+
+.error-page p {
+    margin-bottom: 18px;
+    color: #7f8c8d;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 720px) {
+    .container {
+        margin-top: 12px;
+        padding: 16px;
+    }
+
+    .header-inner {
+        gap: 12px;
+    }
+
+    .main-nav {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .age-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

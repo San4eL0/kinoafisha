@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /
+
+# Запрет прямого доступа к служебным каталогам (если проект развёрнут в корне домена)
+RewriteRule ^(app|config|logs|sql|views|uploads)/ - [F,L]
+
+# Все несуществующие файлы/каталоги направляем во front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+php_flag display_errors Off
+php_flag log_errors On
