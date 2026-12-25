@@ -1,11 +1,17 @@
-<section class="page-head">
-    <div>
-        <h1>Киноафиша</h1>
-        <p class="muted">Фильмы и сеансы кинотеатра. Возрастной ценз рассчитывается по дате рождения.</p>
+<section class="hero">
+    <div class="hero-copy">
+        <span class="hero-eyebrow">Онлайн-афиша кинотеатра</span>
+        <h1>Кино, которое хочется смотреть</h1>
+        <p>Актуальные сеансы, удобный выбор фильмов и автоматический учёт возрастного ценза по дате рождения.</p>
+        <div class="hero-actions">
+            <a class="btn btn-lg" href="<?= e(url('/sessions/list')) ?>">Все сеансы</a>
+            <a class="btn btn-lg btn-outline" href="<?= e(url('/films/list')) ?>">Афиша фильмов</a>
+        </div>
     </div>
-    <div class="head-actions">
-        <a class="btn" href="<?= e(url('/sessions/list')) ?>">Все сеансы</a>
-        <a class="btn btn-outline" href="<?= e(url('/films/list')) ?>">Все фильмы</a>
+    <div class="hero-posters" aria-hidden="true">
+        <img src="<?= e(poster_for_film(1)) ?>" alt="">
+        <img src="<?= e(poster_for_film(2)) ?>" alt="">
+        <img src="<?= e(poster_for_film(5)) ?>" alt="">
     </div>
 </section>
 
@@ -15,38 +21,35 @@
     <div class="notice">Скрыто сеансов по возрастному цензу: <strong><?= (int)$hiddenByAge ?></strong>.</div>
 <?php endif; ?>
 
-<h2>Ближайшие сеансы</h2>
+<div class="page-head" style="margin-top: 6px;">
+    <div>
+        <h2 style="margin-top: 0; margin-bottom: 2px;">Ближайшие сеансы</h2>
+        <p class="muted small">Выберите фильм и удобное время — всё уже с учётом вашего возраста.</p>
+    </div>
+    <div class="head-actions">
+        <a class="btn btn-sm btn-outline" href="<?= e(url('/sessions/list')) ?>">Все сеансы</a>
+    </div>
+</div>
+
 <?php if (empty($sessions)): ?>
-    <p class="muted">Ближайших сеансов нет<?= $viewerAge !== null ? ' с учётом вашего возраста' : '' ?>.</p>
+    <div class="empty">Ближайших сеансов нет<?= $viewerAge !== null ? ' с учётом вашего возраста' : '' ?>.</div>
 <?php else: ?>
-    <div class="table-wrap">
-        <table>
-            <thead>
-            <tr>
-                <th>Фильм</th>
-                <th>Дата и время</th>
-                <th>Зал</th>
-                <th>Цена</th>
-                <th>Ценз</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($sessions as $session): ?>
-                <tr>
-                    <td>
-                        <a href="<?= e(url('/films/show/' . (int)$session['film_id'])) ?>">
-                            <?= e($session['title']) ?>
-                        </a>
-                        <div class="muted small"><?= e($session['genre']) ?>, <?= (int)$session['duration_min'] ?> мин</div>
-                    </td>
-                    <td><?= e($session['starts_formatted']) ?></td>
-                    <td><?= e($session['hall']) ?></td>
-                    <td><?= e($session['price_formatted']) ?></td>
-                    <td><span class="badge badge-age"><?= e($session['age_rating_label']) ?></span></td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+    <div class="session-list">
+        <?php foreach ($sessions as $session): ?>
+            <article class="session-card">
+                <img class="session-poster" src="<?= e(poster_for_film((int)$session['film_id'])) ?>" alt="">
+                <div class="session-main">
+                    <a class="session-title" href="<?= e(url('/films/show/' . (int)$session['film_id'])) ?>"><?= e($session['title']) ?></a>
+                    <div class="session-meta"><?= e($session['genre']) ?> · <?= (int)$session['duration_min'] ?> мин</div>
+                    <div class="session-facts">
+                        <span class="session-fact"><?= e($session['starts_formatted']) ?></span>
+                        <span class="session-fact"><?= e($session['hall']) ?></span>
+                        <span class="session-fact"><?= e($session['price_formatted']) ?></span>
+                        <span class="badge badge-age"><?= e($session['age_rating_label']) ?></span>
+                    </div>
+                </div>
+            </article>
+        <?php endforeach; ?>
     </div>
 <?php endif; ?>
 

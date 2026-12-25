@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Тайна старого маяка">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2140"/>
+      <stop offset=".55" stop-color="#17406b"/>
+      <stop offset="1" stop-color="#081120"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#ffe29a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffe29a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9eefc"/>
+      <stop offset="1" stop-color="#7e93bd"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <circle cx="455" cy="165" r="55" fill="#f6e7b0" opacity=".85"/>
+  <circle cx="438" cy="150" r="55" fill="#17406b" opacity=".55"/>
+  <g fill="#f6e7b0" opacity=".8">
+    <circle cx="90" cy="120" r="2.5"/><circle cx="210" cy="80" r="2"/><circle cx="330" cy="140" r="2"/>
+    <circle cx="120" cy="250" r="1.8"/><circle cx="520" cy="260" r="2.2"/><circle cx="370" cy="300" r="1.5"/>
+  </g>
+  <polygon points="320,260 600,185 600,310" fill="url(#beam)" opacity=".5"/>
+  <path d="M70 760c90-70 210-60 300-10 80 40 160 30 230-5v155H0V760Z" fill="#06101c"/>
+  <path d="M300 670h84l-14-72h-56Z" fill="#2a3b5d"/>
+  <rect x="308" y="310" width="68" height="310" rx="4" fill="url(#tower)"/>
+  <rect x="300" y="270" width="84" height="48" rx="4" fill="#101b33"/>
+  <rect x="318" y="282" width="48" height="24" rx="3" fill="#ffe29a"/>
+  <path d="M296 292 200 260M404 292 500 260" stroke="#ffe29a" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+  <path d="M0 800c120-28 240-20 340 8 90 25 170 18 260-4v96H0Z" fill="#0a1a2b"/>
+  <g stroke="#9ec4e8" stroke-width="3" opacity=".35" fill="none">
+    <path d="M0 805c80-18 160 22 240 0s160 18 240 0 80 8 120 0"/>
+    <path d="M90 862c70-16 140 16 210 0s150 12 220-4"/>
+  </g>
+  <rect x="0" y="852" width="600" height="48" fill="#050a14" opacity=".85"/>
+</svg>

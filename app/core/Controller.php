@@ -41,7 +41,7 @@ abstract class Controller
 
     protected function isAdmin(): bool
     {
-        return !empty($_SESSION['admin_authenticated']);
+        return is_admin_user();
     }
 
     protected function requireAdmin(): void

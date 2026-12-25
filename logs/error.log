@@ -1,0 +1,6 @@
+[2026-12-25 05:41:31] EXCEPTION DivisionByZeroError: Division by zero in /home/lamer/Desktops/Desktop1/EKZAMENvar9/app/controllers/HomeController.php:114 [GET /debug/error, IP: 127.0.0.1]
+#0 /home/lamer/Desktops/Desktop1/EKZAMENvar9/app/core/Router.php(65): HomeController->debugError()
+#1 /home/lamer/Desktops/Desktop1/EKZAMENvar9/public/index.php(88): Router->dispatch('/debug/error')
+#2 /home/lamer/Desktops/Desktop1/EKZAMENvar9/public/router.php(14): require('/home/lamer/Des...')
+#3 {main}
+--------------------------------------------------------------------------------

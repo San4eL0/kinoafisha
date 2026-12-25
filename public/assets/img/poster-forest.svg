@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Лесные приключения">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe3d3"/>
+      <stop offset=".5" stop-color="#c9f4c1"/>
+      <stop offset="1" stop-color="#2f7d5a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6b0"/>
+      <stop offset="1" stop-color="#ffcc66" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <circle cx="435" cy="180" r="135" fill="url(#sun)"/>
+  <circle cx="435" cy="180" r="62" fill="#fff3a6"/>
+  <path d="M0 580c90-70 170-100 280-70 100 28 180 14 320-50v440H0Z" fill="#3f9a6a"/>
+  <path d="M0 690c110-45 210-50 310-15 95 34 180 26 290-20v245H0Z" fill="#1d6b4c"/>
+  <g fill="#165640">
+    <path d="M95 710 155 610l60 100Z"/><path d="M185 720 245 620l60 100Z"/>
+    <path d="M430 720 490 610l65 110Z"/>
+  </g>
+  <g fill="#0f4736">
+    <rect x="148" y="700" width="14" height="110"/><rect x="238" y="710" width="14" height="100"/>
+    <rect x="478" y="700" width="16" height="120"/>
+  </g>
+  <g transform="translate(230 640)">
+    <circle cx="0" cy="0" r="72" fill="#b8754b"/>
+    <circle cx="-58" cy="-48" r="27" fill="#b8754b"/>
+    <circle cx="58" cy="-48" r="27" fill="#b8754b"/>
+    <circle cx="-42" cy="-58" r="13" fill="#e8b58e"/>
+    <circle cx="42" cy="-58" r="13" fill="#e8b58e"/>
+    <ellipse cx="0" cy="18" rx="38" ry="28" fill="#e8b58e"/>
+    <circle cx="-24" cy="-8" r="7" fill="#22140c"/><circle cx="24" cy="-8" r="7" fill="#22140c"/>
+    <ellipse cx="0" cy="10" rx="13" ry="9" fill="#22140c"/>
+    <path d="M-18 30c10 10 26 10 36 0" stroke="#22140c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffcc66" opacity=".8">
+    <circle cx="85" cy="230" r="6"/><circle cx="135" cy="300" r="4"/><circle cx="80" cy="390" r="5"/>
+    <circle cx="520" cy="360" r="5"/><circle cx="455" cy="450" r="4"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="7" opacity=".5" stroke-linecap="round">
+    <path d="M70 150c30-25 60-25 90 0M70 175c30-20 60-20 90 0"/>
+  </g>
+  <rect x="0" y="830" width="600" height="70" fill="#0d3d2d" opacity=".9"/>
+</svg>

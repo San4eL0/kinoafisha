@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Смешные каникулы">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#59c7f2"/>
+      <stop offset=".55" stop-color="#a7e8f7"/>
+      <stop offset="1" stop-color="#ffe9a8"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2ba6d8"/>
+      <stop offset="1" stop-color="#0f5c92"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <circle cx="470" cy="150" r="72" fill="#ffe36e"/>
+  <g fill="#fff" opacity=".85">
+    <ellipse cx="145" cy="175" rx="74" ry="26"/><ellipse cx="190" cy="160" rx="50" ry="28"/>
+    <ellipse cx="365" cy="260" rx="58" ry="20"/>
+  </g>
+  <rect x="0" y="560" width="600" height="340" fill="url(#sea)"/>
+  <path d="M0 560c100-24 200 24 300 0s200-24 300 0v38H0Z" fill="#7ed8ee" opacity=".7"/>
+  <g stroke="#fff" stroke-width="5" opacity=".35" fill="none">
+    <path d="M40 650c50-18 100 18 150 0s100 18 150 0 100 18 150 0"/>
+    <path d="M90 735c50-18 100 18 150 0s100 18 150 0 100 18 150 0"/>
+  </g>
+  <g transform="translate(300 560)">
+    <rect x="-150" y="-150" width="300" height="150" rx="10" fill="#ff8b6b"/>
+    <path d="M-176 -150 0 -235 176 -150Z" fill="#e85d5d"/>
+    <rect x="-48" y="-78" width="96" height="78" rx="6" fill="#fff0d0"/>
+    <rect x="-122" y="-105" width="52" height="48" rx="5" fill="#bfe8ff"/>
+    <rect x="70" y="-105" width="52" height="48" rx="5" fill="#bfe8ff"/>
+    <rect x="42" y="-52" width="36" height="52" rx="4" fill="#4cc9f0"/>
+  </g>
+  <g transform="translate(145 705)">
+    <path d="M0 0v-155" stroke="#6b4b2a" stroke-width="8"/>
+    <path d="M-82 -150c40-55 124-55 164 0-50 22-114 22-164 0Z" fill="#ffcc66"/>
+    <path d="M-54 -145c12 20 24-20 36 0s24-20 36 0 24-20 36 0 24-20 36 0" stroke="#ff7a59" stroke-width="4" fill="none" opacity=".65"/>
+  </g>
+  <g transform="translate(470 760)">
+    <circle r="66" fill="#ff6b7a"/>
+    <path d="M-66 0a66 66 0 0 1 132 0Z" fill="#ffd166"/>
+    <path d="M0-66c28 10 28 122 0 132-28-10-28-122 0-132Z" fill="#4cc9f0" opacity=".85"/>
+    <circle r="66" fill="none" stroke="#fff" stroke-width="6" opacity=".65"/>
+  </g>
+  <g fill="#ffcc66" opacity=".9">
+    <circle cx="100" cy="350" r="5"/><circle cx="80" cy="420" r="4"/><circle cx="490" cy="420" r="5"/>
+    <circle cx="530" cy="500" r="4"/><circle cx="250" cy="400" r="3.5"/>
+  </g>
+</svg>

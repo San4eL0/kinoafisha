@@ -1,7 +1,7 @@
 <section class="page-head">
     <div>
         <h1>Фильмы</h1>
-        <p class="muted">Список фильмов кинотеатра. Избранное сохраняется в сессии.</p>
+        <p class="muted">Афиша кинотеатра. Избранное сохраняется в вашем профиле.</p>
     </div>
     <div class="head-actions">
         <a class="btn <?= $onlyFavorites ? 'btn-outline' : '' ?>" href="<?= e(url('/films/list')) ?>">Все фильмы</a>
@@ -9,7 +9,7 @@
             Избранное (<?= (int)$favoritesCount ?>)
         </a>
         <?php if (is_admin_user()): ?>
-            <a class="btn btn-success" href="<?= e(url('/films/create')) ?>">Добавить фильм</a>
+            <a class="btn btn-success" href="<?= e(url('/films/create')) ?>">+ Добавить фильм</a>
         <?php endif; ?>
     </div>
 </section>
@@ -17,41 +17,29 @@
 <?php View::partial('age_form'); ?>
 
 <?php if (empty($films)): ?>
-    <p class="muted">Фильмов не найдено.</p>
+    <div class="empty"><?= $onlyFavorites ? 'В избранном пока нет фильмов.' : 'Фильмов пока нет.' ?></div>
 <?php else: ?>
-    <div class="table-wrap">
-        <table>
-            <thead>
-            <tr>
-                <th>Название</th>
-                <th>Жанр</th>
-                <th>Длительность</th>
-                <th>Возрастной ценз</th>
-                <th>Сеансов</th>
-                <th>Действия</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($films as $film): ?>
-                <tr>
-                    <td>
-                        <a href="<?= e(url('/films/show/' . (int)$film['id'])) ?>">
-                            <strong><?= e($film['title']) ?></strong>
-                        </a>
-                        <?php if (in_array((int)$film['id'], $recentIds, true)): ?>
-                            <span class="muted small">· вы смотрели</span>
-                        <?php endif; ?>
-                    </td>
-                    <td><?= e($film['genre']) ?></td>
-                    <td><?= (int)$film['duration_min'] ?> мин</td>
-                    <td>
-                        <span class="badge badge-age"><?= e($film['age_rating_label']) ?></span>
+    <div class="film-grid">
+        <?php foreach ($films as $film): ?>
+            <article class="film-card">
+                <a class="film-poster-link" href="<?= e(url('/films/show/' . (int)$film['id'])) ?>">
+                    <img class="film-poster" src="<?= e(poster_for_film((int)$film['id'])) ?>" alt="<?= e($film['title']) ?>" loading="lazy">
+                    <span class="badge badge-age"><?= e($film['age_rating_label']) ?></span>
+                </a>
+                <div class="film-body">
+                    <a class="film-title" href="<?= e(url('/films/show/' . (int)$film['id'])) ?>"><?= e($film['title']) ?></a>
+                    <div class="film-meta">
+                        <?= e($film['genre']) ?> · <?= (int)$film['duration_min'] ?> мин · <?= (int)$film['sessions_count'] ?> сеансов
+                    </div>
+                    <div class="film-tags">
                         <?php if (!$film['is_allowed']): ?>
-                            <span class="badge badge-error">недоступно по возрасту</span>
+                            <span class="badge badge-error">недоступен по возрасту</span>
                         <?php endif; ?>
-                    </td>
-                    <td><?= (int)$film['sessions_count'] ?></td>
-                    <td class="actions">
+                        <?php if (in_array((int)$film['id'], $recentIds, true)): ?>
+                            <span class="badge">вы смотрели</span>
+                        <?php endif; ?>
+                    </div>
+                    <div class="film-actions">
                         <form method="post" action="<?= e(url('/films/favorite/' . (int)$film['id'])) ?>" class="inline-form">
                             <?= csrf_field() ?>
                             <button type="submit" class="btn btn-sm <?= $film['is_favorite'] ? 'btn-success' : 'btn-outline' ?>">
@@ -59,17 +47,16 @@
                             </button>
                         </form>
                         <?php if (is_admin_user()): ?>
-                            <a class="btn btn-sm" href="<?= e(url('/films/edit/' . (int)$film['id'])) ?>">Изменить</a>
+                            <a class="btn btn-sm btn-outline" href="<?= e(url('/films/edit/' . (int)$film['id'])) ?>">Изменить</a>
                             <form method="post" action="<?= e(url('/films/delete/' . (int)$film['id'])) ?>"
                                   class="inline-form" data-confirm="Удалить фильм и все его сеансы?">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
                             </form>
                         <?php endif; ?>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+                    </div>
+                </div>
+            </article>
+        <?php endforeach; ?>
     </div>
 <?php endif; ?>

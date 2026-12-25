@@ -73,7 +73,14 @@ $router->add('GET', '/sessions/edit/(\d+)', 'Session', 'edit');
 $router->add('POST', '/sessions/update/(\d+)', 'Session', 'update');
 $router->add('POST', '/sessions/delete/(\d+)', 'Session', 'delete');
 
-/* ------------------------- Авторизация администратора ---------------------- */
+/* ----------------------- Вход, регистрация и выход ------------------------ */
+$router->add('GET', '/login', 'Auth', 'loginForm');
+$router->add('POST', '/login', 'Auth', 'login');
+$router->add('GET', '/register', 'Auth', 'registerForm');
+$router->add('POST', '/register', 'Auth', 'register');
+$router->add('POST', '/logout', 'Auth', 'logout');
+
+// Совместимость со старыми адресами администратора
 $router->add('GET', '/admin/login', 'Auth', 'loginForm');
 $router->add('POST', '/admin/login', 'Auth', 'login');
 $router->add('POST', '/admin/logout', 'Auth', 'logout');

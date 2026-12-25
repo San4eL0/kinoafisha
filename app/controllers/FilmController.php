@@ -18,11 +18,7 @@ class FilmController extends Controller
     public function index(): void
     {
         $viewerAge = current_age();
-        $favorites = $_SESSION['favorites'] ?? [];
-        if (!is_array($favorites)) {
-            $favorites = [];
-        }
-        $favorites = array_map('intval', $favorites);
+        $favorites = favorite_film_ids();
 
         $films = $this->model->getAll();
 
@@ -78,8 +74,7 @@ class FilmController extends Controller
         $film['age_rating_label'] = age_rating_label($rating);
         $film['is_allowed'] = $viewerAge === null ? true : can_watch($viewerAge, $rating);
 
-        $favorites = $_SESSION['favorites'] ?? [];
-        $film['is_favorite'] = in_array($id, array_map('intval', is_array($favorites) ? $favorites : []), true);
+        $film['is_favorite'] = is_favorite_film($id);
 
         $sessionModel = new Session();
         $sessions = $sessionModel->getByFilmId($id);
@@ -219,18 +214,8 @@ class FilmController extends Controller
             $this->notFound();
         }
 
-        $favorites = $_SESSION['favorites'] ?? [];
-        $favorites = is_array($favorites) ? array_map('intval', $favorites) : [];
-
-        if (in_array($id, $favorites, true)) {
-            $favorites = array_values(array_filter($favorites, static fn(int $filmId): bool => $filmId !== $id));
-            flash('success', 'Фильм удалён из избранного.');
-        } else {
-            $favorites[] = $id;
-            flash('success', 'Фильм добавлен в избранное.');
-        }
-
-        $_SESSION['favorites'] = array_values(array_unique($favorites));
+        $added = toggle_favorite_film($id);
+        flash('success', $added ? 'Фильм добавлен в избранное.' : 'Фильм удалён из избранного.');
         $this->back(url('/films/list'));
     }
 

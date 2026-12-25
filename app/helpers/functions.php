@@ -114,11 +114,143 @@ function current_age(): ?int
 }
 
 /**
+ * Текущий авторизованный пользователь (или null для гостя).
+ */
+function current_user(): ?array
+{
+    $user = $_SESSION['user'] ?? null;
+    return is_array($user) ? $user : null;
+}
+
+/**
  * Является ли текущий пользователь администратором.
  */
 function is_admin_user(): bool
 {
-    return !empty($_SESSION['admin_authenticated']);
+    if (!empty($_SESSION['admin_authenticated'])) {
+        return true;
+    }
+    $user = current_user();
+    return $user !== null && ($user['role'] ?? '') === 'admin';
+}
+
+/**
+ * Первая буква имени для аватара (корректно для кириллицы).
+ */
+function first_letter(string $text): string
+{
+    $text = trim($text);
+    if ($text === '') {
+        return '?';
+    }
+    if (function_exists('mb_substr') && function_exists('mb_strtoupper')) {
+        return mb_strtoupper(mb_substr($text, 0, 1, 'UTF-8'), 'UTF-8');
+    }
+    if (preg_match('/^./u', $text, $match)) {
+        return strtoupper($match[0]);
+    }
+    return strtoupper(substr($text, 0, 1));
+}
+
+/**
+ * Постер фильма (SVG-заглушка по ID, без внешних CDN).
+ */
+function poster_for_film(int $filmId): string
+{
+    $posters = [
+        1 => 'poster-mayak.svg',
+        2 => 'poster-space.svg',
+        3 => 'poster-forest.svg',
+        4 => 'poster-action.svg',
+        5 => 'poster-drama.svg',
+        6 => 'poster-comedy.svg',
+    ];
+    $file = $posters[$filmId] ?? 'poster-fallback.svg';
+    return url('/assets/img/' . $file);
+}
+
+/**
+ * Готовность таблицы favorites (на случай, если миграция ещё не применена).
+ */
+function favorites_table_ready(): bool
+{
+    static $ready = null;
+    if ($ready !== null) {
+        return $ready;
+    }
+    try {
+        Database::getInstance()->query('SELECT 1 FROM favorites LIMIT 1');
+        $ready = true;
+    } catch (Throwable $e) {
+        $ready = false;
+    }
+    return $ready;
+}
+
+/**
+ * ID избранных фильмов: из MySQL для авторизованных, из сессии для гостей.
+ *
+ * @return int[]
+ */
+function favorite_film_ids(): array
+{
+    $user = current_user();
+    if ($user !== null && (int)($user['id'] ?? 0) > 0 && favorites_table_ready()) {
+        try {
+            $stmt = Database::getInstance()->prepare('SELECT film_id FROM favorites WHERE user_id = :uid');
+            $stmt->execute(['uid' => (int)$user['id']]);
+            return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+        } catch (Throwable $e) {
+            ErrorHandler::log('Favorites read error: ' . $e->getMessage());
+        }
+    }
+    $favorites = $_SESSION['favorites'] ?? [];
+    return array_map('intval', is_array($favorites) ? $favorites : []);
+}
+
+function favorites_count(): int
+{
+    return count(array_unique(favorite_film_ids()));
+}
+
+function is_favorite_film(int $filmId): bool
+{
+    return in_array($filmId, favorite_film_ids(), true);
+}
+
+/**
+ * Добавляет/убирает фильм из избранного. Возвращает true, если фильм добавлен.
+ */
+function toggle_favorite_film(int $filmId): bool
+{
+    $user = current_user();
+    if ($user !== null && (int)($user['id'] ?? 0) > 0 && favorites_table_ready()) {
+        try {
+            $pdo = Database::getInstance();
+            $stmt = $pdo->prepare('SELECT 1 FROM favorites WHERE user_id = :uid AND film_id = :fid LIMIT 1');
+            $stmt->execute(['uid' => (int)$user['id'], 'fid' => $filmId]);
+            if ($stmt->fetchColumn()) {
+                $del = $pdo->prepare('DELETE FROM favorites WHERE user_id = :uid AND film_id = :fid');
+                $del->execute(['uid' => (int)$user['id'], 'fid' => $filmId]);
+                return false;
+            }
+            $ins = $pdo->prepare('INSERT INTO favorites (user_id, film_id) VALUES (:uid, :fid)');
+            $ins->execute(['uid' => (int)$user['id'], 'fid' => $filmId]);
+            return true;
+        } catch (Throwable $e) {
+            ErrorHandler::log('Favorites toggle error: ' . $e->getMessage());
+        }
+    }
+
+    $favorites = favorite_film_ids();
+    if (in_array($filmId, $favorites, true)) {
+        $favorites = array_values(array_filter($favorites, static fn(int $id): bool => $id !== $filmId));
+        $_SESSION['favorites'] = $favorites;
+        return false;
+    }
+    $favorites[] = $filmId;
+    $_SESSION['favorites'] = array_values(array_unique($favorites));
+    return true;
 }
 
 /**

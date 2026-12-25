@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Постер фильма">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2452"/>
+      <stop offset="1" stop-color="#0a0e21"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".3" r=".7">
+      <stop offset="0" stop-color="#7c6cff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#7c6cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#glow)"/>
+  <g opacity=".28" fill="none" stroke="#ffcc66" stroke-width="3">
+    <rect x="34" y="42" width="120" height="58" rx="8"/>
+    <rect x="446" y="800" width="120" height="58" rx="8"/>
+    <path d="M34 52h120M34 90h120M446 810h120M446 848h120"/>
+  </g>
+  <circle cx="300" cy="340" r="150" fill="none" stroke="#ffcc66" stroke-width="10" opacity=".55"/>
+  <circle cx="300" cy="340" r="34" fill="#ffcc66" opacity=".75"/>
+  <g fill="#ffcc66" opacity=".7">
+    <circle cx="300" cy="210" r="12"/><circle cx="400" cy="255" r="12"/><circle cx="400" cy="425" r="12"/>
+    <circle cx="300" cy="470" r="12"/><circle cx="200" cy="425" r="12"/><circle cx="200" cy="255" r="12"/>
+  </g>
+  <path d="M270 295 355 340 270 385Z" fill="#fff"/>
+  <path d="M0 690c120-60 480-60 600 0v210H0Z" fill="#060914" opacity=".7"/>
+  <g fill="none" stroke="#4cc9f0" stroke-width="2" opacity=".35">
+    <path d="M0 760h600M0 800h600M0 840h600"/>
+  </g>
+</svg>
